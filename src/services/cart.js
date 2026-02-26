@@ -26,6 +26,19 @@ async function deleteItem(userCart, name){
 
 async function removeItem(userCart, index){
 
+    // Transforma o index visual do usuário para o index do backend
+
+    const deleteIndex = index - 1;
+
+    console.log(deleteIndex);
+
+    // Verifico se o índex é maior do que 0 e se é menor do que o tamanho do carrinho.
+    if (index >= 0 && index <= userCart.length) {
+
+        userCart.splice(deleteIndex, 1);
+
+    } 
+
 
 }
 

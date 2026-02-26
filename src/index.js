@@ -17,6 +17,8 @@ await cartService.addItem(myCart, item1);
 
 await cartService.addItem(myCart, item2);
 
+await cartService.removeItem(myCart, 2);
+
 cartService.displayCart(myCart);
 
 // Deletei 2 itens do carrinho
