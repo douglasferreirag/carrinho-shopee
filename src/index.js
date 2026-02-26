@@ -7,15 +7,21 @@ const myWhishlist = [];
 
 console.log("Welcome to your Shopee Cart!");
 
-const item1 = await createItem("hotwheels ferrari", 20.99, 7);
+const item1 = await createItem("hotwheels ferrari", 20.99, 1);
 
 const item2 = await createItem("hotwheels lamborghini", 39.99, 3);
 
-console.log(item2.subtotal());
+// Adicionei 2 itens no carrinho
 
 await cartService.addItem(myCart, item1);
 
-await cartService.addItem(myWhishlist, item2);
+await cartService.addItem(myCart, item2);
+
+// Deletei 2 itens do carrinho
+
+await cartService.deleteItem(myCart, item2.name);
+
+await cartService.deleteItem(myCart, item1.name);
 
 console.log(" Shopee Cart TOTAL IS: !");
 
