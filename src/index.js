@@ -17,14 +17,18 @@ await cartService.addItem(myCart, item1);
 
 await cartService.addItem(myCart, item2);
 
+cartService.displayCart(myCart);
+
 // Deletei 2 itens do carrinho
 
-await cartService.deleteItem(myCart, item2.name);
+//await cartService.deleteItem(myCart, item2.name);
 
-await cartService.deleteItem(myCart, item1.name);
+//await cartService.deleteItem(myCart, item1.name);
 
-console.log(" Shopee Cart TOTAL IS: !");
+
 
 await cartService.calculateTotal(myCart);
+
+
 
 
