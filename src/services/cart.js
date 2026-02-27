@@ -1,106 +1,60 @@
-// Quais ações meu carrinho pode fazer?
+class Cart {
+    constructor() {
+        this.items = [];
+    }
 
-// casos de uso
+    addItem(item) {
+        const existingItem = this.items.find(i => i.name === item.name);
 
-//✅-> adicionar item no carrinho
+        if (existingItem) {
+            existingItem.increase(item.quantity);
+        } else {
+            this.items.push(item);
+        }
+    }
 
-async function addItem(userCart,item){
+    removeItem(name) {
+        const index = this.items.findIndex(item => item.name === name);
 
-    userCart.push(item);
+        if (index === -1) {
+            console.log("Item not found.");
+            return;
+        }
 
+        if (this.items[index].quantity > 1) {
+            this.items[index].decrease();
+        } else {
+            this.items.splice(index, 1);
+        }
+    }
+
+    deleteItem(name) {
+        this.items = this.items.filter(item => item.name !== name);
+    }
+
+    calculateTotal() {
+        return this.items.reduce((total, item) => total + item.subtotal(), 0);
+    }
+
+    displayCart() {
+        console.log("\n🛒 Shopee Cart:");
+
+        if (this.items.length === 0) {
+            console.log("Cart is empty.");
+            return;
+        }
+
+        this.items.forEach((item, index) => {
+            console.log(`
+${index + 1}. ${item.name}
+   Price: R$ ${item.price}
+   Quantity: ${item.quantity}
+   Subtotal: R$ ${item.subtotal()}
+            `);
+        });
+
+        console.log("\nTotal: R$", this.calculateTotal());
+    }
 }
 
-//-> deletar item do carrinho
-
-async function deleteItem(userCart, name){
-
-    const index = userCart.findIndex((item) => item.name === name);
-
-    if(index !== -1)
-        userCart.splice(index,1);
-   
-
-}
-
-//-> ✅remover um item - diminui um item
-
-async function removeItem(userCart, item){
-
-    // 1-  Encontrar o index do item
-
-   const indexFound = userCart.findIndex((p) => p.name === item.name);
-
-   
-   // 2 - Caso não encontre o ítem 
-
-   if(indexFound == -1){
-
-        console.log("Ítem não encontrado.");
-
-        return;
-
-   }
-
-   // 3 - item > 1 subtrair um ítem
-
-   if(userCart[indexFound].quantity > 1){
-
-        console.log("Entrou aqui");
-
-        userCart[indexFound].quantity -= 1;
-
-        return;
-
-   } 
-   //4 - caso item = 1 deletar item
-
-   if(userCart[indexFound].quantity == 1) {
-
-        userCart.splice(indexFound,1);
-
-        return;
-
-   }
-
-
-    
-
-}
-
-//-> calcular o total do carrinho
-
-async function calculateTotal (userCart){
-
-    console.log("\n Shopee Cart TOTAL IS: !");
-
-    const result = userCart.reduce((total, item) => total + item.subtotal(),0) ;
-
-    console.log(`🎁 ${result}`);
-
-}
-
-async function displayCart(userCart){
-
-    console.log("\nShopee cart list: ");
-
-    userCart.forEach((item,index) => {
-        console.log(` ${index + 1} .
-                       ${item.name}.
-                       R$ ${item.price}|.
-                       ${item.quantity} x.
-                       Subtotal =  ${item.subtotal()}`);
-
-    })
-    
-}
-
-export {
-
-    addItem,
-    deleteItem,
-    removeItem,
-    calculateTotal,
-    displayCart,
-
-
-}
+export default Cart;

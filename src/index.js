@@ -1,38 +1,19 @@
-import * as cartService from "./services/cart.js";
-import createItem from "./services/item.js";
-
-const myCart = [];
-
-const myWhishlist = [];
+import Item from "./models/item.js";
+import Cart from "./services/cart.js";
 
 console.log("Welcome to your Shopee Cart!");
 
-// Criando 2 ítens
+const cart = new Cart();
 
-const item1 = await createItem("hotwheels ferrari", 20.99, 1);
+const item1 = new Item("Hotwheels Ferrari", 20.99, 1);
+const item2 = new Item("Hotwheels Lamborghini", 39.99, 3);
 
-const item2 = await createItem("hotwheels lamborghini", 39.99, 3);
+cart.addItem(item1);
+cart.addItem(item2);
 
-// Adicionei 2 itens no carrinho
+// Testando aumento automático de quantidade
+cart.addItem(new Item("Hotwheels Ferrari", 20.99, 2));
 
-await cartService.addItem(myCart, item1);
+cart.removeItem("Hotwheels Lamborghini");
 
-await cartService.addItem(myCart, item2);
-
-await cartService.removeItem(myCart, item2);
-
-cartService.displayCart(myCart);
-
-// Deletei 2 itens do carrinho
-
-//await cartService.deleteItem(myCart, item2.name);
-
-//await cartService.deleteItem(myCart, item1.name);
-
-
-
-await cartService.calculateTotal(myCart);
-
-
-
-
+cart.displayCart();
