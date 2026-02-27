@@ -22,23 +22,48 @@ async function deleteItem(userCart, name){
 
 }
 
-//-> remover um item - diminui um item
+//-> ✅remover um item - diminui um item
 
-async function removeItem(userCart, index){
+async function removeItem(userCart, item){
 
-    // Transforma o index visual do usuário para o index do backend
+    // 1-  Encontrar o index do item
 
-    const deleteIndex = index - 1;
+   const indexFound = userCart.findIndex((p) => p.name === item.name);
 
-    console.log(deleteIndex);
+   
+   // 2 - Caso não encontre o ítem 
 
-    // Verifico se o índex é maior do que 0 e se é menor do que o tamanho do carrinho.
-    if (index >= 0 && index <= userCart.length) {
+   if(indexFound == -1){
 
-        userCart.splice(deleteIndex, 1);
+        console.log("Ítem não encontrado.");
 
-    } 
+        return;
 
+   }
+
+   // 3 - item > 1 subtrair um ítem
+
+   if(userCart[indexFound].quantity > 1){
+
+        console.log("Entrou aqui");
+
+        userCart[indexFound].quantity -= 1;
+
+        return;
+
+   } 
+   //4 - caso item = 1 deletar item
+
+   if(userCart[indexFound].quantity == 1) {
+
+        userCart.splice(indexFound,1);
+
+        return;
+
+   }
+
+
+    
 
 }
 

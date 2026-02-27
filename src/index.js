@@ -7,6 +7,8 @@ const myWhishlist = [];
 
 console.log("Welcome to your Shopee Cart!");
 
+// Criando 2 ítens
+
 const item1 = await createItem("hotwheels ferrari", 20.99, 1);
 
 const item2 = await createItem("hotwheels lamborghini", 39.99, 3);
@@ -17,7 +19,7 @@ await cartService.addItem(myCart, item1);
 
 await cartService.addItem(myCart, item2);
 
-await cartService.removeItem(myCart, 2);
+await cartService.removeItem(myCart, item2);
 
 cartService.displayCart(myCart);
 
